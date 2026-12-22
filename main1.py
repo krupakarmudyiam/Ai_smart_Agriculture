@@ -1,29 +1,22 @@
-
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox
-
 import customtkinter as ctk
 from PIL import Image
 import numpy as np
 import tensorflow as tf
 import pandas as pd
 import joblib
-
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 soil_model_path = os.path.join(
     BASE_DIR, "models", "soil_classification_model.keras"
 )
-
 crop_model_path = os.path.join(
     BASE_DIR, "models", "crop_recommendation_model.pkl"
 )
-
 ctk.set_appearance_mode("light")
 ctk.set_default_color_theme("green")
-
 BG_COLOR = "#F3F8F3"
 SIDEBAR_COLOR = "#123D2A"
 CARD_COLOR = "#FFFFFF"
@@ -33,7 +26,6 @@ LIGHT_GREEN = "#E4F3E8"
 TEXT_COLOR = "#263B2D"
 SECONDARY_TEXT = "#718174"
 BORDER_COLOR = "#DCE9DE"
-
 soil_classes = [
     "Alluvial_Soil",
     "Black_Soil",
@@ -41,7 +33,6 @@ soil_classes = [
     "Red_Soil",
     "Sandy_Soil"
 ]
-
 soil_options = [
     "Alluvial",
     "Black",
@@ -49,7 +40,6 @@ soil_options = [
     "Red",
     "Sandy"
 ]
-
 soil_parameters = {
     "Alluvial": {
         "N": 80,
@@ -102,73 +92,56 @@ soil_parameters = {
         "season": "Summer"
     }
 }
-
 try:
     if not os.path.exists(soil_model_path):
         raise FileNotFoundError(soil_model_path)
-
     if not os.path.exists(crop_model_path):
         raise FileNotFoundError(crop_model_path)
-
     soil_model = tf.keras.models.load_model(soil_model_path)
     crop_model = joblib.load(crop_model_path)
-
 except Exception as error:
     print("AI Model Loading Error:", error)
     raise
-
-
 selected_image = None
 image_reference = None
-
 root = ctk.CTk()
 root.title("AI Smart Agriculture Dashboard")
 root.geometry("1250x850")
 root.minsize(950, 650)
 root.configure(fg_color=BG_COLOR)
-
 root.grid_columnconfigure(1, weight=1)
 root.grid_rowconfigure(0, weight=1)
-
-
 sidebar = ctk.CTkFrame(
     root,
     width=230,
     corner_radius=0,
     fg_color=SIDEBAR_COLOR
 )
-
 sidebar.grid(row=0, column=0, sticky="nsew")
 sidebar.grid_propagate(False)
-
 ctk.CTkLabel(
     sidebar,
     text="🌱",
     font=("Arial", 40)
 ).pack(anchor="w", padx=22, pady=(30, 5))
-
 ctk.CTkLabel(
     sidebar,
     text="SMART AGRI",
     font=("Arial", 22, "bold"),
     text_color="white"
 ).pack(anchor="w", padx=22)
-
 ctk.CTkLabel(
     sidebar,
     text="AI FARMING SYSTEM",
     font=("Arial", 10, "bold"),
     text_color="#A8D5B5"
 ).pack(anchor="w", padx=22, pady=(3, 35))
-
 ctk.CTkLabel(
     sidebar,
     text="MAIN MENU",
     font=("Arial", 10, "bold"),
     text_color="#91BBA0"
 ).pack(anchor="w", padx=22, pady=8)
-
-
 def create_sidebar_button(text):
     button = ctk.CTkButton(
         sidebar,
@@ -183,84 +156,66 @@ def create_sidebar_button(text):
     )
     button.pack(fill="x", padx=12, pady=5)
     return button
-
-
 dashboard_btn = create_sidebar_button("  🏠   Dashboard")
 soil_btn = create_sidebar_button("  🌿   Soil Classification")
 crop_btn = create_sidebar_button("  🌾   Crop Recommendation")
-
 ctk.CTkLabel(sidebar, text="").pack(expand=True)
-
 ctk.CTkFrame(
     sidebar,
     height=1,
     fg_color="#41664D"
 ).pack(fill="x", padx=18, pady=10)
-
 ctk.CTkLabel(
     sidebar,
     text="AI Smart Agriculture",
     font=("Arial", 12, "bold"),
     text_color="white"
 ).pack(pady=5)
-
 ctk.CTkLabel(
     sidebar,
     text="Intelligent Farming Solutions",
     font=("Arial", 10),
     text_color="#A8D5B5"
 ).pack(pady=(0, 20))
-
-
 main_area = ctk.CTkFrame(
     root,
     fg_color=BG_COLOR,
     corner_radius=0
 )
-
 main_area.grid(row=0, column=1, sticky="nsew")
 main_area.grid_columnconfigure(0, weight=1)
 main_area.grid_rowconfigure(1, weight=1)
-
-
 header = ctk.CTkFrame(
     main_area,
     fg_color=CARD_COLOR,
     corner_radius=0,
     height=85
 )
-
 header.grid(row=0, column=0, sticky="ew")
 header.grid_columnconfigure(0, weight=1)
-
 ctk.CTkLabel(
     header,
     text="Agriculture Dashboard",
     font=("Arial", 23, "bold"),
     text_color=DARK_GREEN
 ).grid(row=0, column=0, sticky="w", padx=30, pady=(15, 0))
-
 ctk.CTkLabel(
     header,
     text="AI-powered soil analysis and crop recommendation",
     font=("Arial", 11),
     text_color=SECONDARY_TEXT
 ).grid(row=1, column=0, sticky="w", padx=30, pady=(0, 12))
-
 ctk.CTkLabel(
     header,
     text="🌱 SMART FARMING",
     font=("Arial", 11, "bold"),
     text_color=PRIMARY_GREEN
 ).grid(row=0, column=1, rowspan=2, padx=25)
-
-
 dashboard = ctk.CTkScrollableFrame(
     main_area,
     fg_color=BG_COLOR,
     corner_radius=0
 )
-
 dashboard.grid(
     row=1,
     column=0,
@@ -268,20 +223,16 @@ dashboard.grid(
     padx=20,
     pady=15
 )
-
 dashboard.grid_columnconfigure(
     (0, 1),
     weight=1,
     uniform="dashboard"
 )
-
-
 welcome_frame = ctk.CTkFrame(
     dashboard,
     fg_color=LIGHT_GREEN,
     corner_radius=15
 )
-
 welcome_frame.grid(
     row=0,
     column=0,
@@ -290,22 +241,18 @@ welcome_frame.grid(
     padx=5,
     pady=(0, 18)
 )
-
 ctk.CTkLabel(
     welcome_frame,
     text="Welcome to Smart Agriculture 🌱",
     font=("Arial", 20, "bold"),
     text_color=DARK_GREEN
 ).pack(anchor="w", padx=22, pady=(18, 5))
-
 ctk.CTkLabel(
     welcome_frame,
     text="Analyze soil and discover suitable crops using Artificial Intelligence.",
     font=("Arial", 12),
     text_color=TEXT_COLOR
 ).pack(anchor="w", padx=22, pady=(0, 18))
-
-
 def create_stat_card(parent, title, value, subtitle, column):
     card = ctk.CTkFrame(
         parent,
@@ -314,7 +261,6 @@ def create_stat_card(parent, title, value, subtitle, column):
         border_width=1,
         border_color=BORDER_COLOR
     )
-
     card.grid(
         row=1,
         column=column,
@@ -322,33 +268,26 @@ def create_stat_card(parent, title, value, subtitle, column):
         padx=5,
         pady=(0, 18)
     )
-
     ctk.CTkLabel(
         card,
         text=title,
         font=("Arial", 12, "bold"),
         text_color=SECONDARY_TEXT
     ).pack(anchor="w", padx=18, pady=(15, 5))
-
     value_label = ctk.CTkLabel(
         card,
         text=value,
         font=("Arial", 19, "bold"),
         text_color=PRIMARY_GREEN
     )
-
     value_label.pack(anchor="w", padx=18, pady=2)
-
     ctk.CTkLabel(
         card,
         text=subtitle,
         font=("Arial", 10),
         text_color=SECONDARY_TEXT
     ).pack(anchor="w", padx=18, pady=(2, 15))
-
     return value_label
-
-
 soil_stat = create_stat_card(
     dashboard,
     "SOIL STATUS",
@@ -792,32 +731,25 @@ def reset_fields():
     soil_result.configure(
         text="Predicted Soil: Not available"
     )
-
     crop_result.configure(
         text="Recommended Crop: Not available"
     )
-
     soil_stat.configure(text="Not analyzed")
     crop_stat.configure(text="Not available")
-
     status_label.configure(
         text="Select a soil type to fill parameters automatically.",
         text_color=SECONDARY_TEXT
     )
-
-
 button_frame = ctk.CTkFrame(
     dashboard,
     fg_color="transparent"
 )
-
 button_frame.grid(
     row=4,
     column=0,
     columnspan=2,
     pady=(0, 15)
 )
-
 ctk.CTkButton(
     button_frame,
     text="📷 Upload Soil Image",
@@ -829,7 +761,6 @@ ctk.CTkButton(
     hover_color=DARK_GREEN,
     font=("Arial", 13, "bold")
 ).grid(row=0, column=0, padx=8, pady=8)
-
 ctk.CTkButton(
     button_frame,
     text="🌾 RECOMMEND CROP",
@@ -841,7 +772,6 @@ ctk.CTkButton(
     hover_color=PRIMARY_GREEN,
     font=("Arial", 13, "bold")
 ).grid(row=0, column=1, padx=8, pady=8)
-
 ctk.CTkButton(
     button_frame,
     text="↻ RESET",
@@ -854,44 +784,29 @@ ctk.CTkButton(
     text_color=DARK_GREEN,
     font=("Arial", 13, "bold")
 ).grid(row=0, column=2, padx=8, pady=8)
-
-
 def scroll_to_section(row_number):
     dashboard.update_idletasks()
-
     widgets = dashboard.grid_slaves(row=row_number)
-
     if not widgets:
         return
-
     widget = widgets[0]
     y_position = widget.winfo_y()
-
     canvas_box = dashboard._parent_canvas.bbox("all")
-
     if canvas_box is None:
         return
-
     total_height = max(1, canvas_box[3])
-
     dashboard._parent_canvas.yview_moveto(
         y_position / total_height
     )
-
-
 dashboard_btn.configure(
     command=lambda: scroll_to_section(0)
 )
-
 soil_btn.configure(
     command=lambda: scroll_to_section(2)
 )
-
 crop_btn.configure(
     command=lambda: scroll_to_section(3)
 )
-
-
 ctk.CTkLabel(
     dashboard,
     text="AI Smart Agriculture | Intelligent Farming Solutions",

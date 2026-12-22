@@ -1,8 +1,5 @@
-
 import os
-
 dataset_path = "dataset/soil_images"
-
 soil_types = [
     "Black_Soil",
     "Red_Soil",
@@ -10,16 +7,11 @@ soil_types = [
     "Clay_Soil",
     "Sandy_Soil"
 ]
-
 print("AI SMART AGRICULTURE")
 print("SOIL DATASET VERIFICATION")
-print("--------------------------------")
-
 total_images = 0
-
 for soil in soil_types:
     folder_path = os.path.join(dataset_path, soil)
-
     if os.path.exists(folder_path):
         images = [
             file for file in os.listdir(folder_path)
@@ -27,7 +19,6 @@ for soil in soil_types:
                 (".jpg", ".jpeg", ".png")
             )
         ]
-
         print(soil, ":", len(images), "images")
         total_images += len(images)
     else:
@@ -35,7 +26,6 @@ for soil in soil_types:
 
 print("--------------------------------")
 print("Total images:", total_images)
-
 if total_images >= 5:
     print("Dataset folders checked successfully!")
 else:
