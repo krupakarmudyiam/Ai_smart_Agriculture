@@ -1,0 +1,6 @@
+soil_type,N,P,K,temperature,humidity,ph,rainfall,season,crop
+Red,90,42,43,20.87,82,6.502,202.9355,Kharif,Rice
+Black,85,58,41,21.77,80.31,7.03,226.655,Kharif,Rice
+Clay,60,55,44,23.0,82.32,7.84,263.964,Kharif,Rice
+Alluvial,74,35,40,26.49,80.153,6.98,242.864,Kharif,Rice
+Sandy,78,42,42,20.13,81.604,7.62,262.717,Kharif,Rice
