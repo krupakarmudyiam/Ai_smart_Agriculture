@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Smart Agriculture Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-header">
+      <h1>AI SMART AGRICULTURE</h1>
+      <p>Soil Analysis and Crop Recommendation System</p>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="card image-card" aria-labelledby="image-section-title">
+        <h2 id="image-section-title" class="card-title">Soil Image Analysis</h2>
+
+        <label for="soil-image-input" class="upload-dropzone" id="upload-dropzone">
+          <input
+            type="file"
+            id="soil-image-input"
+            accept=".jpg,.jpeg,.png,.bmp,.webp,image/*"
+            hidden
+          >
+          <img id="image-preview" class="image-preview hidden" alt="Uploaded soil preview">
+          <div id="upload-placeholder" class="upload-placeholder">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>Upload a soil image</strong>
+            <span>Click or drag JPG, PNG, BMP, or WEBP (max 4 MB)</span>
+          </div>
+        </label>
+
+        <button type="button" id="upload-btn" class="btn btn-primary">
+          Upload Soil Image
+        </button>
+
+        <div class="results-panel">
+          <div class="result-row">
+            <span class="result-label">Estimated Soil</span>
+            <strong id="soil-result" class="result-value soil-value">Not detected</strong>
+          </div>
+          <div id="image-metrics" class="metrics-grid hidden" aria-live="polite"></div>
+
+          <div class="result-row crop-highlight">
+            <span class="result-label">Recommended Crop</span>
+            <strong id="crop-result" class="result-value crop-value">Not available</strong>
+          </div>
+
+          <div id="confidence-section" class="confidence-section hidden">
+            <h3>Model Confidence</h3>
+            <div id="confidence-bars" class="confidence-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card input-card" aria-labelledby="input-section-title">
+        <h2 id="input-section-title" class="card-title">Crop Recommendation Inputs</h2>
+
+        <form id="crop-form" class="crop-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="input-N">Nitrogen (N)</label>
+              <input type="number" id="input-N" name="N" step="any" min="0" max="500" value="{{ default_params.N }}" required>
+            </div>
+            <div class="field">
+              <label for="input-P">Phosphorus (P)</label>
+              <input type="number" id="input-P" name="P" step="any" min="0" max="500" value="{{ default_params.P }}" required>
+            </div>
+            <div class="field">
+              <label for="input-K">Potassium (K)</label>
+              <input type="number" id="input-K" name="K" step="any" min="0" max="500" value="{{ default_params.K }}" required>
+            </div>
+            <div class="field">
+              <label for="input-temperature">Temperature (°C)</label>
+              <input type="number" id="input-temperature" name="temperature" step="any" min="-10" max="65" value="{{ default_params.temperature }}" required>
+            </div>
+            <div class="field">
+              <label for="input-humidity">Humidity (%)</label>
+              <input type="number" id="input-humidity" name="humidity" step="any" min="0" max="100" value="{{ default_params.humidity }}" required>
+            </div>
+            <div class="field">
+              <label for="input-ph">Soil pH</label>
+              <input type="number" id="input-ph" name="ph" step="any" min="0" max="14" value="{{ default_params.ph }}" required>
+            </div>
+            <div class="field field-full">
+              <label for="input-rainfall">Rainfall (mm)</label>
+              <input type="number" id="input-rainfall" name="rainfall" step="any" min="0" max="2000" value="{{ default_params.rainfall }}" required>
+            </div>
+            <div class="field">
+              <label for="input-season">Season</label>
+              <select id="input-season" name="season">
+                {% for season in seasons %}
+                  <option value="{{ season }}">{{ season }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="input-soil-type">Soil Type</label>
+              <select id="input-soil-type" name="soil_type">
+                {% for soil in soil_types %}
+                  <option value="{{ soil }}">{{ soil }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="recommend-btn" class="btn btn-success">
+              Recommend Crop
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">
+              Reset Inputs
+            </button>
+          </div>
+        </form>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          Ready
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>AI Smart Agriculture Project · Powered by Flask &amp; scikit-learn on Vercel</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

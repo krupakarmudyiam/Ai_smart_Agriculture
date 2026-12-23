@@ -1,0 +1,22 @@
+venv/
+.git/
+__pycache__/
+*.pyc
+dataset/
+project report/
+models/soil_classification_model.keras
+models/crop_recommendation_model.pkl
+Main.py
+main1.py
+agriculture.py
+check_algorithm.py
+check_ml_libraries.py
+check_soil_dataset.py
+display_soil_images.py
+predict_crop.py
+test_soil_images.py
+test_soil_model.py
+train_crop_model.py
+train_soil_model.py
+train_yield_model.py
+view_agriculture_data.py

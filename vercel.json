@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{venv/**,.git/**,dataset/**,project report/**,models/soil_classification_model.keras,Main.py,main1.py,agriculture.py,check_*.py,display_*.py,predict_crop.py,test_*.py,train_*.py,view_*.py,*.md}"
+    }
+  }
+}
